@@ -142,12 +142,13 @@ namespace OscJack
                 }
                 catch (Exception e)
                 {
+                    // Report the error and keep receiving: A faulty callback
+                    // or a malformed packet shouldn't stop the server.
                 #if UNITY_EDITOR || UNITY_STANDALONE
-                    if (!_disposed) UnityEngine.Debug.Log(e);
+                    if (!_disposed) UnityEngine.Debug.LogException(e);
                 #else
                     if (!_disposed) System.Console.WriteLine(e);
                 #endif
-                    break;
                 }
             }
         }
