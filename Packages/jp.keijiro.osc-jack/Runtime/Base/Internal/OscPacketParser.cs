@@ -34,7 +34,7 @@ namespace OscJack
 
             // OSC address
             var address = OscDataTypes.ReadString(buffer, offset);
-            offset += OscDataTypes.Align4(address.Length + 1);
+            offset += OscDataTypes.GetStringSize(buffer, offset);
 
             if (address == "#bundle")
             {

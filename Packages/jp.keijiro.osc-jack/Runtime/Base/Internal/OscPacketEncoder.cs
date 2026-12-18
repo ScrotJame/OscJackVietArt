@@ -2,6 +2,7 @@
 // https://github.com/keijiro/OscJack
 
 using System;
+using System.Text;
 
 namespace OscJack
 {
@@ -17,9 +18,8 @@ namespace OscJack
 
         public void Append(string data)
         {
-            var len = data.Length;
-            for (var i = 0; i < len; i++)
-                _buffer[_length++] = (Byte)data[i];
+            var len = Encoding.UTF8.GetBytes(data, 0, data.Length, _buffer, _length);
+            _length += len;
 
             var len4 = OscDataTypes.Align4(len + 1);
             for (var i = len; i < len4; i++)
